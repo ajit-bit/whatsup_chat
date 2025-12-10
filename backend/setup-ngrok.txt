@@ -1,0 +1,66 @@
+╔══════════════════════════════════════════════════════════════╗
+║              ngrok Setup Instructions                         ║
+╚══════════════════════════════════════════════════════════════╝
+
+STEP 1: Sign Up for ngrok (Free)
+─────────────────────────────────────────────────────────────────
+1. Go to: https://dashboard.ngrok.com/signup
+2. Sign up (free account)
+3. You'll be redirected to the dashboard
+
+STEP 2: Get Your Auth Token
+─────────────────────────────────────────────────────────────────
+1. Go to: https://dashboard.ngrok.com/get-started/your-authtoken
+2. Copy your authtoken (long string like: 2abc123def456...)
+
+STEP 3: Add Auth Token
+─────────────────────────────────────────────────────────────────
+Run this command (replace YOUR_TOKEN with your actual token):
+
+    ngrok config add-authtoken YOUR_TOKEN
+
+Example:
+    ngrok config add-authtoken 2abc123def456ghi789jkl012mno345pqr678
+
+STEP 4: Start ngrok
+─────────────────────────────────────────────────────────────────
+    ngrok http 5000
+
+You should see:
+    Forwarding    https://abc123.ngrok.io -> http://localhost:5000
+
+STEP 5: Copy the URL
+─────────────────────────────────────────────────────────────────
+Copy the https URL (e.g., https://abc123.ngrok.io)
+
+STEP 6: Configure Twilio
+─────────────────────────────────────────────────────────────────
+1. Go to: https://console.twilio.com/us1/develop/sms/try-it-out/whatsapp-learn
+2. Scroll to "Sandbox Configuration"
+3. Find "When a message comes in"
+4. Enter: https://YOUR-NGROK-URL.ngrok.io/api/webhook
+5. Select: HTTP POST
+6. Click: Save
+
+STEP 7: Test
+─────────────────────────────────────────────────────────────────
+Send "Hello" to +14155238886 on WhatsApp
+
+You should receive: "Hello! How can I help you today?"
+
+═══════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING:
+
+If ngrok says "authentication failed":
+- Make sure you ran: ngrok config add-authtoken YOUR_TOKEN
+- Check you copied the full token
+- Try logging out and back in to ngrok dashboard
+
+If webhook doesn't work:
+- Make sure backend is running (npm start)
+- Make sure ngrok is running
+- Check Twilio webhook URL is correct
+- URL must end with /api/webhook
+
+═══════════════════════════════════════════════════════════════
